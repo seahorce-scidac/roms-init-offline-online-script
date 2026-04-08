@@ -305,7 +305,7 @@ print(f'  Done ({time.time()-t0:.1f}s)')
 # Write boundary conditions file
 # ---------------------------------------------------------------------------
 
-shutil.copy(GRID_FILE, BRY_PATH)
+shutil.copy(NUGRD_PATH, BRY_PATH)
 wbry_ds = xr.open_dataset(NUGRD_PATH)
 
 wbry_ds['ocean_time'] = xr.DataArray(ocean_time, coords=[ocean_time], dims=['ocean_time'])
@@ -329,7 +329,7 @@ print(f'Boundary file written: {BRY_PATH}')
 # Write initial conditions file (first timestep only)
 # ---------------------------------------------------------------------------
 
-shutil.copy(GRID_FILE, INI_PATH)
+shutil.copy(NUGRD_PATH, INI_PATH)
 wini_ds = xr.open_dataset(NUGRD_PATH)
 
 ini_time = np.array([float(his_ds.ocean_time.values[0])])
@@ -363,7 +363,7 @@ print(f'Initial conditions file written: {INI_PATH}')
 # Write climatology file (all timesteps)
 # ---------------------------------------------------------------------------
 
-shutil.copy(GRID_FILE, CLM_PATH)
+shutil.copy(NUGRD_PATH, CLM_PATH)
 wclm_ds = xr.open_dataset(NUGRD_PATH)
 
 wclm_ds['ocean_time'] = xr.DataArray(ocean_time, coords=[ocean_time], dims=['ocean_time'])
@@ -379,3 +379,5 @@ for var in STATE_VARS:
 
 wclm_ds.to_netcdf(CLM_PATH, mode='a', format='NETCDF4', engine='netcdf4')
 print(f'Climatology file written: {CLM_PATH}')
+
+
